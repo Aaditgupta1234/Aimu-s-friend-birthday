@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A magical celestial scrapbook birthday surprise created by Aashima for Saanvi."
+    />
+    <title>Happy Birthday, Saanvi — A Little Magic From Aashima</title>
+
+    <!-- Google Fonts: dreamy cursive, editorial serif, handwritten note & clean body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Celestial Scrapbook Backdrop (consistent across every page) -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-wash"></div>
+      <div class="ambient-paper-grain"></div>
+      <div class="ambient-clouds">
+        <span class="cloud cloud-1"></span>
+        <span class="cloud cloud-2"></span>
+        <span class="cloud cloud-3"></span>
+        <span class="cloud cloud-4"></span>
+      </div>
+      <div class="ambient-stars" id="ambientStars"></div>
+      <div class="ambient-charms">
+        <!-- Subtle floating crescent moon top-left -->
+        <svg class="charm charm-moon-tl" viewBox="0 0 64 64" fill="none">
+          <path
+            d="M44.5 39.8A18 18 0 0 1 24.2 19.5a18 18 0 0 1 1.6-7.4A21 21 0 1 0 51.9 38.2a18 18 0 0 1-7.4 1.6Z"
+            fill="url(#moonGrad1)"
+            stroke="#c7cbe0"
+            stroke-width="1"
+          />
+          <defs>
+            <linearGradient id="moonGrad1" x1="12" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fffafc" />
+              <stop offset="0.55" stop-color="#e7d9f8" />
+              <stop offset="1" stop-color="#c9dfff" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <!-- Subtle floating 4-point silver sparkles -->
+        <svg class="charm charm-star-tr" viewBox="0 0 36 36" fill="none">
+          <path d="M18 2 L20.6 15.4 L34 18 L20.6 20.6 L18 34 L15.4 20.6 L2 18 L15.4 15.4 Z" fill="#fffafc" stroke="#c7cbe0" stroke-width="0.9" />
+        </svg>
+        <svg class="charm charm-star-bl" viewBox="0 0 36 36" fill="none">
+          <path d="M18 3 L20.2 15.8 L33 18 L20.2 20.2 L18 33 L15.8 20.2 L3 18 L15.8 15.8 Z" fill="#ffeaf3" stroke="#d0d4e8" stroke-width="0.8" />
+        </svg>
+        <svg class="charm charm-moon-br" viewBox="0 0 64 64" fill="none">
+          <path
+            d="M44.5 39.8A18 18 0 0 1 24.2 19.5a18 18 0 0 1 1.6-7.4A21 21 0 1 0 51.9 38.2a18 18 0 0 1-7.4 1.6Z"
+            fill="url(#moonGrad2)"
+            stroke="#c7cbe0"
+            stroke-width="0.9"
+          />
+          <defs>
+            <linearGradient id="moonGrad2" x1="12" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fffafc" />
+              <stop offset="0.5" stop-color="#ffd9eb" />
+              <stop offset="1" stop-color="#d4e6ff" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Cute Sparkle Dust Layer (for YES burst & bunny trail) -->
+    <div class="sparkle-burst-layer" id="sparkleBurstLayer" aria-hidden="true"></div>
+
+    <!-- Reusable inline SVG symbols for bows, pearls, and stars -->
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <g id="icon-bow">
+          <!-- Left loop -->
+          <path
+            d="M36 22 C24 6, 6 8, 8 22 C10 34, 24 31, 36 24 Z"
+            fill="url(#bowPink)"
+            stroke="#c49cb8"
+            stroke-width="1.2"
+          />
+          <!-- Right loop -->
+          <path
+            d="M44 22 C56 6, 74 8, 72 22 C70 34, 56 31, 44 24 Z"
+            fill="url(#bowPink)"
+            stroke="#c49cb8"
+            stroke-width="1.2"
+          />
+          <!-- Left ribbon tail -->
+          <path
+            d="M37 25 C31 35, 22 44, 15 48 L22 45 L24 51 C29 44, 35 35, 40 27 Z"
+            fill="url(#bowTail)"
+            stroke="#c49cb8"
+            stroke-width="1"
+          />
+          <!-- Right ribbon tail -->
+          <path
+            d="M43 25 C49 35, 58 44, 65 48 L58 45 L56 51 C51 44, 45 35, 40 27 Z"
+            fill="url(#bowTail)"
+            stroke="#c49cb8"
+            stroke-width="1"
+          />
+          <!-- Center knot -->
+          <ellipse cx="40" cy="23.5" rx="6.2" ry="5.5" fill="#fff1f7" stroke="#c49cb8" stroke-width="1.2" />
+          <circle cx="40" cy="23.5" r="2.2" fill="#ffffff" opacity="0.85" />
+        </g>
+        <linearGradient id="bowPink" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff4f9" />
+          <stop offset="55%" stop-color="#f9cce1" />
+          <stop offset="100%" stop-color="#e3d2f8" />
+        </linearGradient>
+        <linearGradient id="bowTail" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f7c8de" />
+          <stop offset="100%" stop-color="#d8c8f6" />
+        </linearGradient>
+        <g id="icon-sparkle">
+          <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="currentColor" />
+        </g>
+      </defs>
+    </svg>
+
+    <!-- Animated Rabbit Cursor (desktop pointer devices only, pointer-events: none) -->
+    <div class="bunny-cursor" id="bunnyCursor" aria-hidden="true">
+      <div class="bunny-hop-wrapper" id="bunnyHop">
+        <svg class="bunny-svg" viewBox="0 0 64 64" fill="none">
+          <!-- Soft ground shadow -->
+          <ellipse class="bunny-shadow" cx="32" cy="57" rx="14" ry="4" fill="#9a88b8" opacity="0.22" />
+          <!-- Fluffy tail -->
+          <circle cx="15" cy="44" r="5.5" fill="#fffafc" stroke="#c9b6dc" stroke-width="1.6" />
+          <!-- Body -->
+          <ellipse cx="30" cy="44" rx="13.5" ry="10.5" fill="#fffafc" stroke="#c9b6dc" stroke-width="1.7" />
+          <!-- Baby pink belly highlight -->
+          <ellipse cx="33" cy="46.5" rx="7.5" ry="5.5" fill="#ffe6f1" opacity="0.7" />
+          <!-- Back paw -->
+          <ellipse class="bunny-paw-back" cx="22" cy="53" rx="5.2" ry="3" fill="#fffafc" stroke="#c9b6dc" stroke-width="1.5" />
+          <!-- Front paw -->
+          <ellipse class="bunny-paw-front" cx="39" cy="53" rx="4.4" ry="2.8" fill="#fffafc" stroke="#c9b6dc" stroke-width="1.5" />
+          <!-- Back ear -->
+          <g class="bunny-ear-back">
+            <ellipse cx="34" cy="14" rx="4.6" ry="11.5" transform="rotate(-14 34 14)" fill="#f8eefc" stroke="#c9b6dc" stroke-width="1.6" />
+            <ellipse cx="34" cy="14.5" rx="2.1" ry="7.2" transform="rotate(-14 34 14.5)" fill="#ffd1e4" />
+          </g>
+          <!-- Head -->
+          <circle cx="40" cy="30" r="10.5" fill="#fffafc" stroke="#c9b6dc" stroke-width="1.7" />
+          <!-- Front ear -->
+          <g class="bunny-ear-front">
+            <ellipse cx="42.5" cy="13" rx="4.8" ry="12" transform="rotate(8 42.5 13)" fill="#fffafc" stroke="#c9b6dc" stroke-width="1.6" />
+            <ellipse cx="42.5" cy="13.8" rx="2.2" ry="7.5" transform="rotate(8 42.5 13.8)" fill="#ffc9df" />
+          </g>
+          <!-- Tiny pastel ribbon bow near ear -->
+          <path d="M35.5 22.5 C32 19.5, 31 24.5, 35.5 23.5 Z" fill="#f7b7d5" stroke="#b98eb0" stroke-width="0.8" />
+          <path d="M37 22.5 C40.5 19.5, 41.5 24.5, 37 23.5 Z" fill="#f7b7d5" stroke="#b98eb0" stroke-width="0.8" />
+          <circle cx="36.2" cy="23.1" r="1.2" fill="#e5d5fb" />
+          <!-- Rosy cheek -->
+          <ellipse cx="44" cy="33.5" rx="2.6" ry="1.6" fill="#ffc4dd" opacity="0.75" />
+          <!-- Eye -->
+          <circle cx="45.2" cy="28.8" r="1.85" fill="#272b52" />
+          <circle cx="45.8" cy="28.2" r="0.65" fill="#ffffff" />
+          <!-- Nose -->
+          <ellipse cx="49.7" cy="31.2" rx="1.4" ry="1.05" fill="#f49dc1" />
+          <!-- Tiny smile -->
+          <path d="M47.8 33.2 Q49.3 34.4 50.4 33" stroke="#9e87b5" stroke-width="1.1" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Page Container -->
+    <div class="app-shell">
+      <!-- Subtle top monogram strip -->
+      <header class="site-header" aria-label="Birthday header">
+        <a href="#home" class="brand-seal" data-nav="home" aria-label="Return to birthday homepage">
+          <svg class="brand-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16.5 14.8A6.5 6.5 0 0 1 9.2 7.5a6.5 6.5 0 0 1 .6-2.7A7.8 7.8 0 1 0 19.2 14.2a6.5 6.5 0 0 1-2.7.6Z" fill="currentColor" />
+          </svg>
+          <span>for saanvi</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-sub">from aashima</span>
+        </a>
+        <nav class="mini-nav" id="miniNav" aria-label="Quick navigation">
+          <button type="button" class="mini-nav-btn" data-nav="gifts">Gifts</button>
+          <button type="button" class="mini-nav-btn" data-nav="video">Video</button>
+          <button type="button" class="mini-nav-btn" data-nav="message">Letter</button>
+        </nav>
+      </header>
+
+      <main class="page-stage">
+        <!-- =========================================================
+             PAGE 1: BIRTHDAY HOMEPAGE (#home)
+        ========================================================== -->
+        <section class="page-view is-active" id="page-home" data-page="home" aria-labelledby="birthday-heading">
+          <div class="home-spread">
+            <!-- Left column: Polaroid photo & scrapbook charms -->
+            <div class="polaroid-stage">
+              <div class="polaroid-halo" aria-hidden="true"></div>
+
+              <!-- Handwritten floating sticker -->
+              <div class="scrapbook-sticker sticker-top-left" aria-hidden="true">
+                <span>wish upon a star</span>
+                <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-sparkle" /></svg>
+              </div>
+
+              <!-- Pearl & lace backed Polaroid card -->
+              <figure class="polaroid-frame">
+                <!-- Washi tape strips -->
+                <span class="washi-tape washi-top-left" aria-hidden="true"></span>
+                <span class="washi-tape washi-top-right" aria-hidden="true"></span>
+
+                <!-- Satin Ribbon Bow perched on top -->
+                <svg class="polaroid-bow" viewBox="0 0 80 56" aria-hidden="true">
+                  <use href="#icon-bow" />
+                </svg>
+
+                <div class="polaroid-photo-wrap">
+                  <img
+                    id="saanviPhoto"
+                    src="assets/saanvi-placeholder.jpg"
+                    alt="A dreamy celestial birthday portrait frame for Saanvi"
+                    class="polaroid-photo"
+                  />
+                  <div class="polaroid-photo-sheen" aria-hidden="true"></div>
+                </div>
+
+                <figcaption class="polaroid-caption">
+                  <span class="caption-text" id="photoCaption">our favorite moonlight soul</span>
+                  <span class="caption-date" id="photoDateTag">chapter of magic ✦</span>
+                </figcaption>
+
+                <!-- Tiny decorative pearl cluster -->
+                <div class="pearl-cluster" aria-hidden="true">
+                  <span class="pearl pearl-lg"></span>
+                  <span class="pearl pearl-md"></span>
+                  <span class="pearl pearl-sm"></span>
+                </div>
+              </figure>
+
+              <!-- Tiny celestial charm pill -->
+              <div class="scrapbook-stamp" aria-hidden="true">
+                <span>✦ celestial edition</span>
+                <span class="stamp-dot">•</span>
+                <span>01</span>
+              </div>
+            </div>
+
+            <!-- Right column: Heading + Name + Gift Invitation -->
+            <div class="home-content">
+              <div class="title-block">
+                <p class="eyebrow-tag">
+                  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+                  <span>a little enchanted surprise</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+                </p>
+
+                <h1 id="birthday-heading" class="birthday-heading">
+                  <span class="happy-line">Happy Birthday</span>
+                  <span class="name-line" id="recipientNameDisplay">SAANVI</span>
+                </h1>
+
+                <div class="celestial-divider" aria-hidden="true">
+                  <span class="divider-line"></span>
+                  <svg class="divider-moon" viewBox="0 0 24 24" fill="none">
+                    <path d="M16.5 14.8A6.5 6.5 0 0 1 9.2 7.5a6.5 6.5 0 0 1 .6-2.7A7.8 7.8 0 1 0 19.2 14.2a6.5 6.5 0 0 1-2.7.6Z" fill="currentColor" />
+                  </svg>
+                  <span class="divider-star">✦</span>
+                  <span class="divider-line"></span>
+                </div>
+              </div>
+
+              <!-- Lace-trimmed Gift Invitation Card -->
+              <div class="invite-card">
+                <span class="card-lace-corner lace-tl" aria-hidden="true"></span>
+                <span class="card-lace-corner lace-tr" aria-hidden="true"></span>
+
+                <div class="invite-inner">
+                  <p class="invite-note">sealed with stardust &amp; ribbon</p>
+                  <h2 class="invite-question">Do you want to accept this gift?</h2>
+                  <p class="invite-sender" id="inviteSender">— Aashima has sent you a gift!</p>
+
+                  <div class="invite-actions" id="inviteActions">
+                    <button type="button" class="btn-magic btn-yes" id="yesButton">
+                      <span class="btn-sparkle" aria-hidden="true">✦</span>
+                      <span>YES</span>
+                      <span class="btn-sparkle" aria-hidden="true">✦</span>
+                    </button>
+
+                    <div class="no-slot" id="noSlot">
+                      <button type="button" class="btn-magic btn-no" id="noButton">
+                        <span>NO</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 2: GIFT SELECTION (#gifts)
+        ========================================================== -->
+        <section class="page-view" id="page-gifts" data-page="gifts" aria-labelledby="gifts-heading">
+          <div class="gifts-container">
+            <div class="section-header">
+              <p class="eyebrow-tag">
+                <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+                <span>your birthday constellation</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+              </p>
+              <h2 id="gifts-heading" class="section-heading">Choose Your Surprise</h2>
+              <p class="section-lead">
+                Two little treasures tucked inside one sky — open them in whichever order your heart picks.
+              </p>
+            </div>
+
+            <div class="gifts-grid">
+              <!-- GIFT 01 – VIDEO -->
+              <button type="button" class="gift-card gift-card-video" data-nav="video" aria-label="Open Gift 01: Video">
+                <span class="washi-tape gift-washi" aria-hidden="true"></span>
+                <svg class="gift-bow" viewBox="0 0 80 56" aria-hidden="true">
+                  <use href="#icon-bow" />
+                </svg>
+
+                <div class="gift-media-frame">
+                  <img
+                    src="assets/gift-video-cover.jpg"
+                    alt="Dreamy starlight movie reel illustration"
+                    class="gift-cover-img"
+                  />
+                  <span class="gift-play-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="gift-card-body">
+                  <div class="gift-tag-row">
+                    <span class="gift-num">GIFT 01</span>
+                    <span class="gift-emoji" aria-hidden="true">🎥</span>
+                  </div>
+                  <h3 class="gift-title">VIDEO</h3>
+                  <p class="gift-desc">
+                    A little reel of memories, smiles, and starlight made just for your birthday.
+                  </p>
+                  <span class="gift-cta">
+                    <span>Unwrap Gift 01</span>
+                    <span class="cta-arrow" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </button>
+
+              <!-- GIFT 02 – TEXT -->
+              <button type="button" class="gift-card gift-card-letter" data-nav="message" aria-label="Open Gift 02: Text message">
+                <span class="washi-tape gift-washi gift-washi-alt" aria-hidden="true"></span>
+                <svg class="gift-bow" viewBox="0 0 80 56" aria-hidden="true">
+                  <use href="#icon-bow" />
+                </svg>
+
+                <div class="gift-media-frame">
+                  <img
+                    src="assets/gift-letter-cover.jpg"
+                    alt="Wax-sealed pastel love letter envelope illustration"
+                    class="gift-cover-img"
+                  />
+                  <span class="gift-seal-badge" aria-hidden="true">💌</span>
+                </div>
+
+                <div class="gift-card-body">
+                  <div class="gift-tag-row">
+                    <span class="gift-num">GIFT 02</span>
+                    <span class="gift-emoji" aria-hidden="true">💌</span>
+                  </div>
+                  <h3 class="gift-title">TEXT</h3>
+                  <p class="gift-desc">
+                    A long, heartfelt birthday letter written by Aashima — folded in pearls and paper.
+                  </p>
+                  <span class="gift-cta">
+                    <span>Unwrap Gift 02</span>
+                    <span class="cta-arrow" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <div class="gifts-footer-actions">
+              <button type="button" class="btn-soft-back" data-nav="home">
+                <span aria-hidden="true">←</span>
+                <span>Back to Homepage</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 3: VIDEO PAGE (#video)
+        ========================================================== -->
+        <section class="page-view" id="page-video" data-page="video" aria-labelledby="video-heading">
+          <div class="inner-page-container">
+            <div class="top-action-row">
+              <button type="button" class="btn-soft-back" data-nav="gifts">
+                <span aria-hidden="true">←</span>
+                <span>Back to Gifts</span>
+              </button>
+              <button type="button" class="btn-soft-next" data-nav="message">
+                <span>Open Gift 02 – Letter</span>
+                <span aria-hidden="true">💌</span>
+              </button>
+            </div>
+
+            <div class="section-header compact">
+              <p class="eyebrow-tag" id="videoSubtitle">Gift 01 • Pressed Play With Love</p>
+              <h2 id="video-heading" class="section-heading">A Little Cinema of Us</h2>
+              <p class="section-lead" id="videoNote">
+                Dim the fairy lights, curl up somewhere cozy, and hit play whenever you're ready.
+              </p>
+            </div>
+
+            <!-- Dreamy Starlight Video Frame -->
+            <div class="cinema-scrapbook-frame">
+              <span class="washi-tape cinema-washi-l" aria-hidden="true"></span>
+              <span class="washi-tape cinema-washi-r" aria-hidden="true"></span>
+              <svg class="cinema-bow" viewBox="0 0 80 56" aria-hidden="true">
+                <use href="#icon-bow" />
+              </svg>
+
+              <div class="cinema-inner">
+                <video
+                  id="birthdayVideo"
+                  class="birthday-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/gift-video-cover.jpg"
+                  hidden
+                >
+                  Your browser does not support HTML5 video playback.
+                </video>
+
+                <!-- Shown gracefully when no video file is configured yet -->
+                <div class="video-placeholder" id="videoPlaceholder">
+                  <img
+                    src="assets/gift-video-cover.jpg"
+                    alt="Dreamy celestial film frame waiting for Saanvi's birthday video"
+                    class="video-placeholder-img"
+                  />
+                  <div class="video-placeholder-scrim">
+                    <div class="placeholder-card">
+                      <span class="placeholder-icon" aria-hidden="true">🎥✨</span>
+                      <h3>Your Birthday Video Awaits</h3>
+                      <p>
+                        This starlight screen is ready and waiting for the birthday film.
+                        Once added in <code>config.js</code>, it will play right here with full controls.
+                      </p>
+                      <label class="btn-preview-upload" for="localVideoPicker">
+                        <span>Preview a video file</span>
+                        <input
+                          id="localVideoPicker"
+                          type="file"
+                          accept="video/*"
+                          class="sr-only"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cinema-caption-bar">
+                <span class="caption-text">screened exclusively for saanvi</span>
+                <div class="pearl-row" aria-hidden="true">
+                  <span class="pearl pearl-sm"></span>
+                  <span class="pearl pearl-md"></span>
+                  <span class="pearl pearl-sm"></span>
+                </div>
+                <span class="caption-date">with love, aashima ✦</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 4: MESSAGE PAGE (#message)
+        ========================================================== -->
+        <section class="page-view" id="page-message" data-page="message" aria-labelledby="letter-heading">
+          <div class="inner-page-container inner-narrow">
+            <div class="top-action-row">
+              <button type="button" class="btn-soft-back" data-nav="gifts">
+                <span aria-hidden="true">←</span>
+                <span>Back to Gifts</span>
+              </button>
+              <button type="button" class="btn-soft-next" data-nav="video">
+                <span>Open Gift 01 – Video</span>
+                <span aria-hidden="true">🎥</span>
+              </button>
+            </div>
+
+            <article class="letter-sheet" id="letterSheet">
+              <!-- Scrapbook tape & bow -->
+              <span class="washi-tape letter-washi-tl" aria-hidden="true"></span>
+              <span class="washi-tape letter-washi-tr" aria-hidden="true"></span>
+              <svg class="letter-bow" viewBox="0 0 80 56" aria-hidden="true">
+                <use href="#icon-bow" />
+              </svg>
+
+              <!-- Floating crescent wax seal -->
+              <div class="letter-wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+                  <path d="M16.5 14.8A6.5 6.5 0 0 1 9.2 7.5a6.5 6.5 0 0 1 .6-2.7A7.8 7.8 0 1 0 19.2 14.2a6.5 6.5 0 0 1-2.7.6Z" fill="currentColor" />
+                </svg>
+              </div>
+
+              <header class="letter-header">
+                <p class="eyebrow-tag" id="letterEyebrow">Gift 02 • Handwritten For You</p>
+                <h2 id="letter-heading" class="letter-title">To My Dearest Saanvi</h2>
+                <p class="letter-date" id="letterDate">Written under a sky full of wish-stars</p>
+                <div class="celestial-divider compact-divider" aria-hidden="true">
+                  <span class="divider-line"></span>
+                  <span class="divider-star">✦</span>
+                  <span class="divider-line"></span>
+                </div>
+              </header>
+
+              <div class="letter-body">
+                <p class="letter-greeting" id="letterGreeting">Happy Birthday, Saanvi,</p>
+                <div class="letter-paragraphs" id="letterParagraphs"></div>
+
+                <div class="letter-signoff">
+                  <p class="letter-closing" id="letterClosing">With all the stars and all my love,</p>
+                  <p class="letter-signature" id="letterSignature">Aashima</p>
+                </div>
+
+                <div class="letter-ps-note" id="letterPS"></div>
+              </div>
+
+              <div class="letter-bottom-pearls" aria-hidden="true">
+                <span class="pearl pearl-sm"></span>
+                <span class="pearl pearl-md"></span>
+                <span class="pearl pearl-lg"></span>
+                <span class="pearl pearl-md"></span>
+                <span class="pearl pearl-sm"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>crafted with moonlight, ribbons &amp; love by Aashima for Saanvi 💗🌙</p>
+      </footer>
+    </div>
+
+    <!-- =========================================================
+         ANIMATED REVEAL OVERLAY (when YES is clicked)
+    ========================================================== -->
+    <div class="yes-overlay" id="yesOverlay" role="status" aria-live="polite" hidden>
+      <div class="yes-overlay-card">
+        <div class="yes-overlay-stars" aria-hidden="true">✦ ✧ ✦</div>
+        <p class="yes-burst-title" id="yesBurstTitle">YES!!!!</p>
+        <p class="yes-burst-sub" id="yesBurstSub">The gift is divided into two parts...</p>
+        <div class="yes-progress-track" aria-hidden="true">
+          <div class="yes-progress-bar" id="yesProgressBar"></div>
+        </div>
+        <button type="button" class="yes-skip-btn" id="yesContinueBtn">
+          Open the two gifts now →
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL MESSAGE (if visitor manages to click NO)
+    ========================================================== -->
+    <div class="no-modal-backdrop" id="noModal" role="dialog" aria-modal="true" aria-labelledby="noModalText" hidden>
+      <div class="no-modal-card">
+        <svg class="no-modal-bow" viewBox="0 0 80 56" aria-hidden="true">
+          <use href="#icon-bow" />
+        </svg>
+        <div class="no-modal-moon" aria-hidden="true">🌙</div>
+        <p class="no-modal-message" id="noModalText">Sorry, this answer is not acceptable.</p>
+        <p class="no-modal-hint">Nice try though — the stars insist on celebrating you.</p>
+        <button type="button" class="btn-magic btn-yes btn-modal-ok" id="noModalClose">
+          <span>Okay, fine! Take me back</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating micro-quip when NO button jumps away -->
+    <div class="no-quip-layer" id="noQuipLayer" aria-hidden="true"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
